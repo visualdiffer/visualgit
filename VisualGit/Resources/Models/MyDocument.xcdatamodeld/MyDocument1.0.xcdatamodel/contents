@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="1" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="1.0">
+    <entity name="Session" representedClassName="SessionDiff" syncable="YES">
+        <attribute name="extraDataJSON" optional="YES" attributeType="Binary"/>
+        <attribute name="leftPath" optional="YES" attributeType="String"/>
+        <attribute name="leftReadOnly" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="rightPath" optional="YES" attributeType="String"/>
+        <attribute name="rightReadOnly" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+    </entity>
+</model>

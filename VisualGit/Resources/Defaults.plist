@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>alwaysResolveSymlinks</key>
+	<true/>
+	<key>showWhitespaces</key>
+	<false/>
+	<key>filesStatusBarShowMessageTimeout</key>
+	<integer>3</integer>
+	<key>tabWidth</key>
+	<integer>4</integer>
+	<key>ignoreLineEndings</key>
+	<true/>
+	<key>fileWrapsAroundDifferences</key>
+	<true/>
+</dict>
+</plist>

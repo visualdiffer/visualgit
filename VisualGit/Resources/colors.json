@@ -1,0 +1,122 @@
+{
+    "consoleLogColorsMap":
+    {
+        "info": {
+            "textColor":"textForeground",
+            "backgroundColor":"textBackground"
+        },
+        "warning": {
+            "textColor":"#967e35",
+            "backgroundColor":"textBackground"
+        },
+        "error": {
+            "textColor":"#FF0000",
+            "backgroundColor":"textBackground"
+        }
+    },
+    "fileColorsMap":
+    {
+        "changed": {
+            "textColor": "#4a7c59",
+            "backgroundColor":"#e4f1d5"
+            },
+
+        "changedInline": {
+            "textColor": "#5A1010",
+            "backgroundColor": "#FBE38A"
+            },
+
+        "added": {
+            "textColor": "#0000FF",
+            "backgroundColor":"#DCE5F5"
+            },
+
+        "deleted": {
+            "textColor": "#da0000",
+            "backgroundColor":"#ffd3cc"
+            },
+
+        "same": {
+            "textColor":"textForeground",
+            "backgroundColor":"textBackground"
+        },
+
+        "missing": {
+            "textColor": "#FFFFFFFF",
+            "backgroundColor":"#000000"
+        },
+
+        "merged": {
+            "textColor": "#000000",
+            "backgroundColor":"#FFCC00"
+        },
+
+        "thumbnail": {
+            "textColor": "#00000000",
+            "backgroundColor":"#FFFFFFFF"
+        },
+
+        "positionBox": {
+            "textColor": "#00000000",
+            "backgroundColor":"#FF9900"
+        },
+
+        "selectedRow": {
+            "textColor": "#00000000",
+            "backgroundColor":"#CCFFCC"
+        },
+
+        "sectionSeparatorLine": {
+            "textColor": "#000000",
+            "backgroundColor":"#00000000"
+        },
+
+        "lineNumber": {
+            "textColor": "#444444",
+            "backgroundColor":"#00000000"
+        },
+        
+        "lineNumberSeparator": {
+            "textColor": "#aaaaaa",
+            "backgroundColor":"#00000000"
+        }
+    },
+
+    "repositoryColorsMap":
+    {
+        "modified": {
+            "textColor": "#2253C7",
+            "backgroundColor":"#00000000"
+        },
+
+        "added": {
+            "textColor": "#3E8A2A",
+            "backgroundColor":"#00000000"
+        },
+
+        "deleted": {
+            "textColor": "#C42B1C",
+            "backgroundColor":"#00000000"
+        },
+
+        "renamed": {
+            "textColor": "#2253C7",
+            "backgroundColor":"#00000000"
+        },
+
+        "untracked": {
+            "textColor": "#993300",
+            "backgroundColor":"#00000000"
+        },
+
+        "conflicted": {
+            "textColor": "#D9480F",
+            "backgroundColor":"#00000000"
+        },
+
+        "filePath": {
+            "textColor": "#808080",
+            "backgroundColor":"#00000000"
+        }
+    }
+}
