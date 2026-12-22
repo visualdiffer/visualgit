@@ -5,27 +5,33 @@
         <description>VisualGit</description>
         <language>en</language>
         <item>
-            <title>Version 0.1.0</title>
+            <title>Version 0.1.1</title>
             <description>
                 <![CDATA[
-                <h1 id="v010">v0.1.0</h1>
+                <h1 id="v011">v0.1.1</h1>
+
+<h3 id="bug-fixes">🐛 Bug Fixes</h3>
+
+<ul>
+  <li>resolve crash caused by Sparkle library (<a href="https://github.com/visualdiffer/visualgit/commit/eb50834d2eb7e34e8093124a60c1132b1735e70c">eb50834</a>)</li>
+</ul>
 
 <h3 id="documentation">📚 Documentation</h3>
 
 <ul>
-  <li>add readme and license (<a href="https://github.com/visualdiffer/visualgit/commit/fb6505e58b3ab34a5e4da3f33c617970475e0c98">fb6505e</a>)</li>
+  <li>update documentation and badges (<a href="https://github.com/visualdiffer/visualgit/commit/e5b1cf2ccf02141b224cc526b24597c7c8723845">e5b1cf2</a>)</li>
 </ul>
 
                 ]]>
             </description>
             <pubDate>Tue, 22 Dec 2026 00:00:00 +0100</pubDate>
-            <sparkle:version>0.1.0</sparkle:version>
-            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:version>0.1.1</sparkle:version>
+            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <enclosure 
-                url="https://github.com/visualdiffer/visualgit/releases/download/v0.1.0/VisualGit-0.1.0.zip"
+                url="https://github.com/visualdiffer/visualgit/releases/download/v0.1.1/VisualGit-0.1.1.zip"
                 type="application/octet-stream"
-                sparkle:edSignature="EpcnMILQ3vT5BLhnjqXTFoLr38IzJbeBzl76a4kWWeZSuCxiKkBdVBVEDnYLfqllQ0SQC3utyUGa9vyK5GzhAg==" length="2509263"
+                sparkle:edSignature="wme6ecBKbzFnfGF7IP5GTH66pfDwXqA6c/d7qOQ4u7dUm3CcE4HGRkKFMSYl4Ql6bFIjlSytP+OfrDm6IREIDQ==" length="2509371"
 
             />
         </item>
