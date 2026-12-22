@@ -10,7 +10,7 @@ lane :sparkle do
   properties = {
     'app_version' => ENV["APP_VERSION"],
     'relnotes_html' => relnotes_html,
-    'pub_date' => Time.now.strftime("%a, %-d %B %Y 00:00:00 %z"),
+    'pub_date' => Time.now.strftime("%a, %-d %b %Y 00:00:00 %z"),
     'zip_url' => zip_url,
     'sign_update_signature' => sign_update_signature,
   }
