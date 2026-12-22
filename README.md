@@ -6,6 +6,9 @@
         <img src="https://img.shields.io/badge/License-GPL3-blue?style=flat" />
         <img src="https://img.shields.io/badge/macOS-15.0+-orange?logo=apple&style=flat" />
         <img src="https://img.shields.io/badge/Swift-6.2-orange?logo=swift&logoColor=white&style=flat" />
+        <img src="https://img.shields.io/github/v/release/visualdiffer/visualgit?label=Latest&color=e60bd7" />
+        <img src="https://img.shields.io/github/downloads/visualdiffer/visualgit/latest/total.svg" />
+        <img src="https://img.shields.io/github/downloads/visualdiffer/visualgit/total" />
 </p>
 
 # VisualGit
@@ -31,14 +34,34 @@ It is built on the file comparison engine of [VisualDiffer](https://github.com/v
 ## ⚡ Caveats
 
 > [!WARNING]
-> VisualGit is at an early stage of development and no release is available yet.
+> VisualGit is at an early stage of development.
 > It reuses code from VisualDiffer, but regressions or new bugs are possible.
 
 > [!NOTE]
-> The application is sandboxed: it can only access the repositories you explicitly choose.
->
 > Git is not bundled with the app. VisualGit uses the `git` installed by the Xcode Command Line Tools, Xcode, or Homebrew.
 > Because of the sandbox, your global Git configuration (for example `~/.gitconfig` and its global excludes) is not read.
+
+---
+
+## 📦  Installation
+
+> [!NOTE]
+> The installed application:
+>
+> - is notarized
+> - is sandboxed
+>
+> **Notarization** is Apple's automated security check for macOS apps.
+>
+> **Sandboxing** restricts what an app can access on your Mac, for example the application can only access the repositories you explicitly choose.
+
+### From GitHub Releases
+
+Download from [releases](https://github.com/visualdiffer/visualgit/releases/latest), unzip, and drag the app to Applications folder
+
+### Updates
+
+When the app launches, it automatically checks for updates and notifies the user when a new version is available.
 
 ---
 
