@@ -17,6 +17,9 @@ ENABLE_HARDENED_RUNTIME = YES
 ENABLE_USER_SCRIPT_SANDBOXING = YES
 CODE_SIGN_ENTITLEMENTS = VisualGit.entitlements
 
+// the embedded frameworks (Sparkle) are loaded from the app bundle
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
+
 // the generated Info.plist is merged with the partial file, which carries only what has no INFOPLIST_KEY
 GENERATE_INFOPLIST_FILE = YES
 INFOPLIST_FILE = VisualGit-Info.plist
