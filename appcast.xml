@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+    <channel>
+        <title>VisualGit</title>
+        <description>VisualGit</description>
+        <language>en</language>
+        <item>
+            <title>Version 0.1.0</title>
+            <description>
+                <![CDATA[
+                <h1 id="v010">v0.1.0</h1>
+
+<h3 id="documentation">📚 Documentation</h3>
+
+<ul>
+  <li>add readme and license (<a href="https://github.com/visualdiffer/visualgit/commit/fb6505e58b3ab34a5e4da3f33c617970475e0c98">fb6505e</a>)</li>
+</ul>
+
+                ]]>
+            </description>
+            <pubDate>Tue, 22 Dec 2026 00:00:00 +0100</pubDate>
+            <sparkle:version>0.1.0</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <enclosure 
+                url="https://github.com/visualdiffer/visualgit/releases/download/v0.1.0/VisualGit-0.1.0.zip"
+                type="application/octet-stream"
+                sparkle:edSignature="EpcnMILQ3vT5BLhnjqXTFoLr38IzJbeBzl76a4kWWeZSuCxiKkBdVBVEDnYLfqllQ0SQC3utyUGa9vyK5GzhAg==" length="2509263"
+
+            />
+        </item>
+    </channel>
+</rss>
