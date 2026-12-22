@@ -1,0 +1,11 @@
+//
+//  Versions-Template.xcconfig
+//  VisualGit
+//
+//  Copyright (c) 2026 visualdiffer.com
+//
+
+// scripts/setup-local-env.sh copies this file to Versions.local.xcconfig, edit the values there
+
+APP_VERSION = 0.1.0
+APP_BUNDLE_VERSION = $(APP_VERSION)

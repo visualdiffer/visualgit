@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>VisualGit</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>None</string>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>vgdiff</string>
+			</array>
+			<key>NSDocumentClass</key>
+			<string>ComparisonDocument</string>
+			<key>NSPersistentStoreTypeKey</key>
+			<string>Binary</string>
+		</dict>
+	</array>
+
+	<key>SUFeedURL</key>
+	<string>https://visualdiffer.github.io/visualgit/appcast.xml</string>
+
+	<key>SUPublicEDKey</key>
+	<string>g7oxDM77BOYNSjB0OEAGBdxwsTCsSIYVR+mwJAMd/U0=</string>
+
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+</dict>
+</plist>

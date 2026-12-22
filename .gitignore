@@ -39,3 +39,6 @@ fastlane/README.md
 
 .bundle/
 .idea/*
+
+# Bundler gems installed locally by bundle install
+vendor/bundle/

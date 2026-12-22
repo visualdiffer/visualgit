@@ -1,0 +1,16 @@
+//
+//  Signing-Template.xcconfig
+//  VisualGit
+//
+//  Copyright (c) 2026 visualdiffer.com
+//
+
+// scripts/setup-local-env.sh copies this file to Signing.local.xcconfig, edit the values there
+// the `*.local*` files are never committed
+
+// leave it empty for ad-hoc signing
+DEVELOPMENT_TEAM =
+
+PROVISIONING_PROFILE_SPECIFIER =
+
+CODE_SIGN_STYLE = Automatic

@@ -10,6 +10,9 @@ import AppKit
 
 @MainActor
 class AppDelegate: NSObject, NSApplicationDelegate {
+    #if SPARKLE_ENABLED
+        private var appUpdater = AppUpdater()
+    #endif
     private var appearanceObservation: NSKeyValueObservation?
 
     lazy var preferences = Preferences()
@@ -30,6 +33,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             // notify change only after the cache is cleared
             NotificationCenter.default.postAppAppearanceDidChange(object: app)
         }
+        #if SPARKLE_ENABLED
+            appUpdater.configure()
+        #endif
 
         RepositoryOpener.chooseRepository()
     }
