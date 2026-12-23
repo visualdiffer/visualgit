@@ -115,7 +115,7 @@ extension FilesWindowController {
                 self.sessionDiff.leftPath = leftPath
                 self.sessionDiff.rightPath = rightPath
             }
-            self.startReload(toFirstDifference: true)
+            self.startReload(toFirstDifference: true, isOtherFile: true)
 
             return true
         }

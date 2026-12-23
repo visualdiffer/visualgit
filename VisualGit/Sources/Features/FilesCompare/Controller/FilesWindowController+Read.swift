@@ -20,10 +20,14 @@ extension FilesWindowController {
     // event, and a task created there does not start until that handling returns, which
     // after a double click takes hundreds of milliseconds
     //
+    // `isOtherFile` tells the window moved to another file, a side without a path is then
+    // really missing and must not keep the text of the previous file
+    //
     // `completion` runs once the result is installed, a request that is refused, queued
     // or whose read fails never calls it
     func startReload(
         toFirstDifference moveToFirstDifference: Bool,
+        isOtherFile: Bool = false,
         statusMessage: String? = nil,
         completion: (() -> Void)? = nil
     ) {
@@ -39,6 +43,7 @@ extension FilesWindowController {
             var request = pendingReload ?? PendingReload()
 
             request.toFirstDifference = request.toFirstDifference || moveToFirstDifference
+            request.isOtherFile = request.isOtherFile || isOtherFile
             request.statusMessage = statusMessage ?? request.statusMessage
             pendingReload = request
 
@@ -68,11 +73,11 @@ extension FilesWindowController {
             rightPanelView.isEditAllowed = true
 
             showReading(path: readingPath)
-            let (leftURL, leftLines) = try readDiffSource(for: .left)
+            let (leftURL, leftLines) = try readDiffSource(for: .left, isOtherFile: isOtherFile)
 
             readingPath = sessionDiff.rightPath ?? ""
             showReading(path: readingPath)
-            let (rightURL, rightLines) = try readDiffSource(for: .right)
+            let (rightURL, rightLines) = try readDiffSource(for: .right, isOtherFile: isOtherFile)
 
             resolvedLeftPath = leftURL
             resolvedRightPath = rightURL
@@ -135,7 +140,8 @@ extension FilesWindowController {
     }
 
     private func readDiffSource(
-        for side: SessionDiff.Side
+        for side: SessionDiff.Side,
+        isOtherFile: Bool
     ) throws -> (resolvedURL: URL?, lines: [DiffLineComponent]) {
         let path: String?
         let diffSide: DiffSide?
@@ -154,6 +160,11 @@ extension FilesWindowController {
 
         if let path,
            path.isEmpty {
+            if isOtherFile {
+                panel.clearFile()
+                return (nil, [])
+            }
+            // the text without a file, for example pasted by the user, survives a new comparison
             return (nil, diffSide?.nonMissingLineComponents() ?? [])
         }
 
@@ -196,6 +207,7 @@ extension FilesWindowController {
         // counters back with the numbers of the one that just ended
         startReload(
             toFirstDifference: pendingReload.toFirstDifference,
+            isOtherFile: pendingReload.isOtherFile,
             statusMessage: pendingReload.statusMessage
         )
     }

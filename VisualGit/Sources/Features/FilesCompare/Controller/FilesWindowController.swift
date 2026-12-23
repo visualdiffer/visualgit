@@ -57,6 +57,7 @@ class FilesWindowController: NSWindowController {
     // a reload asked while a comparison runs, it carries what that request still owes
     struct PendingReload {
         var toFirstDifference = false
+        var isOtherFile = false
         var statusMessage: String?
     }
 

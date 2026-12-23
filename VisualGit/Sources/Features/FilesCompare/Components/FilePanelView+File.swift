@@ -32,6 +32,14 @@ extension FilePanelView {
         return content
     }
 
+    // the side is missing, nothing of the file shown before must remain
+    func clearFile() {
+        fileInfoBar.encoding = CommonPrefs.shared.defaultEncoding
+        fileInfoBar.fileAttrs = nil
+        fileInfoBar.eol = .missing
+        treeView.isDirty = false
+    }
+
     private func readContent(_ path: URL) throws -> String {
         // pessimistic lock
         treeView.isEditAllowed = false
