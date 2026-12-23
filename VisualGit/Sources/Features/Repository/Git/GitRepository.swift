@@ -10,19 +10,19 @@ import Foundation
 
 struct GitRepository: Sendable {
     let rootURL: URL
-    let executableURL: URL
+    let launcher: GitLauncher
 
     var name: String {
         rootURL.lastPathComponent
     }
 
-    init(rootURL: URL, executableURL: URL) throws {
+    init(rootURL: URL, launcher: GitLauncher) throws {
         guard Self.isRepository(rootURL) else {
             throw GitError.notRepository(rootURL)
         }
 
         self.rootURL = rootURL
-        self.executableURL = executableURL
+        self.launcher = launcher
     }
 
     // .git is a directory in a plain clone and a file in a worktree or a submodule
@@ -33,6 +33,11 @@ struct GitRepository: Sendable {
     @concurrent
     func status() async throws -> GitStatus {
         let output = try run(["status", "--porcelain=v1", "-z", "--branch", "--untracked-files=all"])
+
+        // --branch always prints the branch line, a script can fail without any message
+        guard !output.isEmpty else {
+            throw GitError.invalidExecutable(launcher.url, message: "")
+        }
 
         return GitStatusParser.parse(output)
     }
@@ -53,35 +58,7 @@ struct GitRepository: Sendable {
     }
 
     private func run(_ arguments: [String]) throws -> Data {
-        let process = Process()
-        process.executableURL = executableURL
         // optional locks would make a read only command write .git/index.lock
-        process.arguments = ["-C", rootURL.path(percentEncoded: false), "--no-optional-locks"] + arguments
-
-        var environment = ProcessInfo.processInfo.environment
-        environment["GIT_TERMINAL_PROMPT"] = "0"
-        process.environment = environment
-
-        let output = Pipe()
-        let errors = Pipe()
-        process.standardOutput = output
-        process.standardError = errors
-
-        try process.run()
-
-        // stdout is drained before waiting, otherwise a full pipe blocks git forever
-        let data = output.fileHandleForReading.readDataToEndOfFile()
-        let errorData = errors.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-
-        guard process.terminationStatus == 0 else {
-            throw GitError.commandFailed(
-                arguments: arguments,
-                status: process.terminationStatus,
-                message: String(bytes: errorData, encoding: .utf8) ?? ""
-            )
-        }
-
-        return data
+        try launcher.run(["-C", rootURL.path(percentEncoded: false), "--no-optional-locks"] + arguments)
     }
 }

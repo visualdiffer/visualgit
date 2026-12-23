@@ -33,11 +33,7 @@ enum RepositoryOpener {
         let securedURL = SecureBookmark.shared.secure(fromBookmark: url, startSecured: true)
 
         do {
-            guard let executableURL = GitExecutable.find() else {
-                throw GitError.executableNotFound
-            }
-
-            let repository = try GitRepository(rootURL: url, executableURL: executableURL)
+            let repository = try GitRepository(rootURL: url, launcher: GitExecutable.resolve())
             let controller = RepositoryWindowController(repository: repository)
             windowControllers.append(controller)
             if let securedURL {

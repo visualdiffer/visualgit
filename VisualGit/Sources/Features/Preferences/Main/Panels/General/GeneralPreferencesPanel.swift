@@ -11,11 +11,13 @@ import AppKit
 class GeneralPreferencesPanel: NSView, PreferencesPanelDataSource {
     private var appearanceBox: AppearanceBox
     private var preferredEditorBox: PreferredEditorBox
+    private var gitExecutableBox: GitExecutableBox
     private let stackView: NSStackView
 
     override init(frame frameRect: NSRect) {
         appearanceBox = AppearanceBox(title: NSLocalizedString("Appearance", comment: ""))
         preferredEditorBox = PreferredEditorBox(title: NSLocalizedString("Preferred Viewer/Editor", comment: ""))
+        gitExecutableBox = GitExecutableBox(title: NSLocalizedString("Git Executable", comment: ""))
 
         stackView = NSStackView()
 
@@ -38,6 +40,7 @@ class GeneralPreferencesPanel: NSView, PreferencesPanelDataSource {
 
         stackView.addArrangedSubview(appearanceBox)
         stackView.addArrangedSubview(preferredEditorBox)
+        stackView.addArrangedSubview(gitExecutableBox)
 
         addSubview(stackView)
 
@@ -58,10 +61,15 @@ class GeneralPreferencesPanel: NSView, PreferencesPanelDataSource {
             preferredEditorBox.leadingAnchor.constraint(equalTo: stackView.leadingAnchor),
             preferredEditorBox.trailingAnchor.constraint(equalTo: stackView.trailingAnchor),
             preferredEditorBox.heightAnchor.constraint(equalToConstant: 80),
+
+            gitExecutableBox.leadingAnchor.constraint(equalTo: stackView.leadingAnchor),
+            gitExecutableBox.trailingAnchor.constraint(equalTo: stackView.trailingAnchor),
+            gitExecutableBox.heightAnchor.constraint(equalToConstant: 80),
         ])
     }
 
     func reloadData() {
         appearanceBox.reloadData()
+        gitExecutableBox.reloadData()
     }
 }

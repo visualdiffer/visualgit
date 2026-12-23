@@ -38,6 +38,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
 
         RepositoryOpener.chooseRepository()
+
+        Task {
+            await GitExecutableChooser.chooseIfMissing()
+        }
     }
 
     func applicationWillTerminate(_: Notification) {

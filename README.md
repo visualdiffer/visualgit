@@ -38,7 +38,8 @@ It is built on the file comparison engine of [VisualDiffer](https://github.com/v
 > It reuses code from VisualDiffer, but regressions or new bugs are possible.
 
 > [!NOTE]
-> Git is not bundled with the app. VisualGit uses the `git` installed by the Xcode Command Line Tools, Xcode, or Homebrew.
+> Git is not bundled with the app. VisualGit uses the `git` installed by the Xcode Command Line Tools or Xcode.
+> Any other `git`, such as the Homebrew one, can be used through a script, see the [FAQ](FAQ.md#how-can-i-use-another-git-such-as-the-homebrew-one).
 > Because of the sandbox, your global Git configuration (for example `~/.gitconfig` and its global excludes) is not read.
 
 ---

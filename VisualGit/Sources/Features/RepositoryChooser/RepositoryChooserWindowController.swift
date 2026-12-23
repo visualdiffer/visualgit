@@ -26,6 +26,8 @@ final class RepositoryChooserWindowController: NSWindowController, NSWindowDeleg
     private lazy var searchField: NSSearchField = createSearchField()
     private lazy var scrollView: NSScrollView = createScrollView()
     private lazy var chooseButton: NSButton = createChooseButton()
+    private lazy var gitVersionField: NSTextField = createGitVersionField()
+    private var gitVersionTask: Task<Void, Never>?
 
     private init() {
         super.init(window: Self.createWindow())
@@ -33,6 +35,13 @@ final class RepositoryChooserWindowController: NSWindowController, NSWindowDeleg
         window?.delegate = self
         setupViews()
         setupKeyViewLoop()
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(updateGitVersion),
+            name: .gitExecutableDidChange,
+            object: nil
+        )
     }
 
     @available(*, unavailable, message: "use shared")
@@ -42,6 +51,7 @@ final class RepositoryChooserWindowController: NSWindowController, NSWindowDeleg
 
     func show() {
         reloadHistory()
+        updateGitVersion()
 
         window?.makeKeyAndOrderFront(nil)
         window?.makeFirstResponder(tableView)
@@ -61,6 +71,32 @@ final class RepositoryChooserWindowController: NSWindowController, NSWindowDeleg
         if entries.indices.contains(row) {
             tableView.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
             tableView.scrollRowToVisible(row)
+        }
+    }
+
+    @objc
+    private func updateGitVersion() {
+        // a slower answer from the previous executable must not replace the current one
+        gitVersionTask?.cancel()
+        gitVersionTask = Task {
+            let text: String
+            let toolTip: String
+
+            do {
+                let launcher = try GitExecutable.resolve()
+                text = try await launcher.version()
+                toolTip = launcher.url.osPath
+            } catch {
+                text = String(localized: "Git not available")
+                toolTip = error.localizedDescription
+            }
+
+            guard !Task.isCancelled else {
+                return
+            }
+
+            gitVersionField.stringValue = text
+            gitVersionField.toolTip = toolTip
         }
     }
 
@@ -185,7 +221,7 @@ extension RepositoryChooserWindowController {
             return
         }
 
-        for view in [searchField, chooseButton, scrollView] {
+        for view in [searchField, chooseButton, scrollView, gitVersionField] {
             contentView.addSubview(view)
         }
 
@@ -200,7 +236,11 @@ extension RepositoryChooserWindowController {
             scrollView.leadingAnchor.constraint(equalTo: searchField.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: chooseButton.trailingAnchor),
             scrollView.topAnchor.constraint(equalTo: searchField.bottomAnchor, constant: Self.spacing),
-            scrollView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -Self.margin),
+            scrollView.bottomAnchor.constraint(equalTo: gitVersionField.topAnchor, constant: -Self.spacing),
+
+            gitVersionField.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+            gitVersionField.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+            gitVersionField.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -Self.spacing),
         ])
     }
 
@@ -226,6 +266,18 @@ extension RepositoryChooserWindowController {
         view.toolTip = String(localized: "Choose a repository folder, or drop it on the history")
         view.translatesAutoresizingMaskIntoConstraints = false
         view.setContentHuggingPriority(.required, for: .horizontal)
+
+        return view
+    }
+
+    private func createGitVersionField() -> NSTextField {
+        // the space keeps the line height until the version is known
+        let view = NSTextField(labelWithString: " ")
+        view.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        view.textColor = .secondaryLabelColor
+        view.lineBreakMode = .byTruncatingTail
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
         return view
     }
