@@ -49,9 +49,9 @@ final class RepositoryChangeGroup: NSObject {
         self.items = items
     }
 
-    // the groups in display order, a group without files is not shown
-    static func groups(from changes: [GitChange]) -> [RepositoryChangeGroup] {
-        let itemsByKind = Dictionary(grouping: changes.map(RepositoryChangeItem.init)) {
+    // the groups in display order with their files sorted, a group without files is not shown
+    static func groups(from changes: [GitChange], sortedBy order: RepositorySortOrder) -> [RepositoryChangeGroup] {
+        let itemsByKind = Dictionary(grouping: order.sorted(changes).map(RepositoryChangeItem.init)) {
             $0.change.kind.groupKind
         }
 

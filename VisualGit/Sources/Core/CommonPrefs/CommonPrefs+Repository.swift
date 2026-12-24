@@ -39,6 +39,8 @@ enum RepositoryColorAttribute: String {
 
 extension CommonPrefs.Name {
     static let repositoryColorsMap = CommonPrefs.Name(rawValue: "repositoryColorsMap")
+    static let repositorySortKey = CommonPrefs.Name(rawValue: "repositorySortKey")
+    static let repositorySortDescending = CommonPrefs.Name(rawValue: "repositorySortDescending")
 }
 
 extension CommonPrefs {
@@ -49,5 +51,19 @@ extension CommonPrefs {
         }
 
         return colorSet.text
+    }
+
+    // shared by all the repository windows
+    var repositorySortOrder: RepositorySortOrder {
+        get {
+            RepositorySortOrder(
+                key: string(forKey: .repositorySortKey).flatMap(RepositorySortOrder.Key.init) ?? .folder,
+                isAscending: !bool(forKey: .repositorySortDescending)
+            )
+        }
+        set {
+            set(newValue.key.rawValue, forKey: .repositorySortKey)
+            set(!newValue.isAscending, forKey: .repositorySortDescending)
+        }
     }
 }

@@ -46,10 +46,7 @@ enum GitStatusParser {
             }
         }
 
-        return GitStatus(
-            branch: branch,
-            changes: changes.sorted { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
-        )
+        return GitStatus(branch: branch, changes: changes)
     }
 
     // HEAD is compared with the working tree, so the index only matters to find where the file comes from

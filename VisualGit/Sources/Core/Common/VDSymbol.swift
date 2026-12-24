@@ -38,6 +38,7 @@ enum VDSymbol {
         case dateTime = "vd.datetime"
         case expand = "arrow.up.and.line.horizontal.and.arrow.down"
         case collapse = "arrow.down.and.line.horizontal.and.arrow.up"
+        case sort = "arrow.up.arrow.down"
         case filter = "vd.filter"
         case nextDifference = "vd.next"
         case prevDifference = "vd.prev"

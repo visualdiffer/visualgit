@@ -13,8 +13,10 @@ class RepositoryWindowController: NSWindowController, NSWindowDelegate {
     private static let minimumSize = NSSize(width: 420, height: 260)
     private static let rowHeight: CGFloat = 22
     private static let barPadding: CGFloat = 8
-    private static let sideBarWidth: CGFloat = 28
-    private static let sideBarSpacing: CGFloat = 8
+    private static let sideBarWidth: CGFloat = 36
+    private static let sideBarSpacing: CGFloat = 4
+    // the symbols are taller than the size reported by the button, a fixed area keeps them apart
+    private static let sideBarButtonSize: CGFloat = 28
     private static let sideBarIconSize: CGFloat = 16
 
     let repository: GitRepository
@@ -145,9 +147,27 @@ class RepositoryWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private func show(_ status: GitStatus) {
+        showChanges(status.changes)
+
+        emptyLabel.isHidden = !changes.isEmpty
+
+        let branch = status.branch ?? String(localized: "detached HEAD")
+        statusLabel.stringValue = String(localized: "\(branch) — \(changes.count) changed files")
+    }
+
+    // applies the current sort order to the files already listed, git is not called again
+    func sortChanges() {
+        showChanges(changes)
+    }
+
+    // the selected file stays selected
+    private func showChanges(_ newChanges: [GitChange]) {
         let selectedPath = selectedChangeIndex.map { changes[$0].path }
 
-        groups = RepositoryChangeGroup.groups(from: status.changes)
+        groups = RepositoryChangeGroup.groups(
+            from: newChanges,
+            sortedBy: CommonPrefs.shared.repositorySortOrder
+        )
         changeItems = groups.flatMap(\.items)
         changes = changeItems.map(\.change)
 
@@ -159,11 +179,6 @@ class RepositoryWindowController: NSWindowController, NSWindowDelegate {
         if let selectedPath, let index = changes.firstIndex(where: { $0.path == selectedPath }) {
             selectChange(at: index)
         }
-
-        emptyLabel.isHidden = !changes.isEmpty
-
-        let branch = status.branch ?? String(localized: "detached HEAD")
-        statusLabel.stringValue = String(localized: "\(branch) — \(changes.count) changed files")
     }
 
     // a group row opens or closes the group, a file row opens its comparison
@@ -312,6 +327,11 @@ extension RepositoryWindowController {
                 toolTip: String(localized: "Collapse All"),
                 action: #selector(collapseAllGroups)
             ),
+            createSideBarButton(
+                symbol: .sort,
+                toolTip: String(localized: "Sort By"),
+                action: #selector(showSortMenu)
+            ),
         ]
         let view = NSStackView(views: buttons)
         view.orientation = .vertical
@@ -332,6 +352,11 @@ extension RepositoryWindowController {
         )
         button.isBordered = false
         button.toolTip = toolTip
+        button.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            button.widthAnchor.constraint(equalToConstant: Self.sideBarButtonSize),
+            button.heightAnchor.constraint(equalToConstant: Self.sideBarButtonSize),
+        ])
 
         return button
     }
