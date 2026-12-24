@@ -25,19 +25,24 @@ class WindowCancelOperation: NSWindow {
         if let sender,
            CommonPrefs.shared.bool(forKey: .escCloseWindow),
            !styleMask.contains(.fullScreen) {
-            let docs = NSDocumentController.shared.documents
-
-            if docs.count == 1 {
-                NSApp.terminate(sender)
-            } else {
+            if hasOtherOpenWindows {
                 performClose(sender)
+            } else {
+                NSApp.terminate(sender)
             }
         } else {
             super.cancelOperation(sender)
         }
     }
 
-    @objc
+    // the repository windows are not documents, so counting the open documents is not enough
+    // a miniaturized window is not visible and cannot become main, so it is checked on its own
+    private var hasOtherOpenWindows: Bool {
+        NSApp.windows.contains {
+            $0 !== self && ($0.isMiniaturized || ($0.isVisible && $0.canBecomeMain))
+        }
+    }
+
     static func createWindow() -> WindowCancelOperation {
         let styleMask: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable]
 
