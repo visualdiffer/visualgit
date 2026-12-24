@@ -20,6 +20,12 @@ Lightweight macOS viewer for Git local changes: browse modified files in a clean
 Instead of a full Git client, it shows only what you need before a commit: the list of changed files and a clear side-by-side diff of each one against `HEAD`.
 It is built on the file comparison engine of [VisualDiffer](https://github.com/visualdiffer/visualdiffer).
 
+<p align="center">
+    <img src="https://visualdiffer.com/visualgit/repo_files.png"
+        alt="VisualGit window listing the local changes of a repository"
+        width="720">
+</p>
+
 ### Key Features
 - 📋 **Local Changes list** — changed files are grouped into *Changes*, *Merge Conflicts*, and *Unversioned Files*, each with its file count, and every group can be collapsed.
 - 🎨 **Readable at a glance** — file names are colored by status (modified, added, deleted, renamed, conflicted, unversioned) and followed by their dimmed path relative to the repository root.
