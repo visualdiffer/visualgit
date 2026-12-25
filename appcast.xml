@@ -5,33 +5,41 @@
         <description>VisualGit</description>
         <language>en</language>
         <item>
-            <title>Version 0.1.1</title>
+            <title>Version 0.1.2</title>
             <description>
                 <![CDATA[
-                <h1 id="v011">v0.1.1</h1>
+                <h1 id="v012">v0.1.2</h1>
+
+<h3 id="features">🚀 Features</h3>
+
+<ul>
+  <li>allow choosing the git executable (<a href="https://github.com/visualdiffer/visualgit/commit/32da351cb6d16b4e84afd2d7bfd42f4a5bde58b1">32da351</a>)</li>
+  <li>allow sorting changed files (<a href="https://github.com/visualdiffer/visualgit/commit/1ef76b09a907aeb5f00dc78ba02a8f67c681b4c3">1ef76b0</a>)</li>
+</ul>
 
 <h3 id="bug-fixes">🐛 Bug Fixes</h3>
 
 <ul>
-  <li>resolve crash caused by Sparkle library (<a href="https://github.com/visualdiffer/visualgit/commit/eb50834d2eb7e34e8093124a60c1132b1735e70c">eb50834</a>)</li>
+  <li>clear missing side when changing file (<a href="https://github.com/visualdiffer/visualgit/commit/fef33c2f3e3491a3ea25f52203ed0b49ed47fdf3">fef33c2</a>)</li>
+  <li>leave open repository window when the last file diff window is closed (<a href="https://github.com/visualdiffer/visualgit/commit/820c0af212abff88e9442fba02513f479fbb4fe5">820c0af</a>)</li>
 </ul>
 
 <h3 id="documentation">📚 Documentation</h3>
 
 <ul>
-  <li>update documentation and badges (<a href="https://github.com/visualdiffer/visualgit/commit/e5b1cf2ccf02141b224cc526b24597c7c8723845">e5b1cf2</a>)</li>
+  <li>show screenshot (<a href="https://github.com/visualdiffer/visualgit/commit/617bbae3ddd9898ed6f993e33b5a695a0e7c9a69">617bbae</a>)</li>
 </ul>
 
                 ]]>
             </description>
-            <pubDate>Tue, 22 Dec 2026 00:00:00 +0100</pubDate>
-            <sparkle:version>0.1.1</sparkle:version>
-            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+            <pubDate>Fri, 25 Dec 2026 00:00:00 +0100</pubDate>
+            <sparkle:version>0.1.2</sparkle:version>
+            <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <enclosure 
-                url="https://github.com/visualdiffer/visualgit/releases/download/v0.1.1/VisualGit-0.1.1.zip"
+                url="https://github.com/visualdiffer/visualgit/releases/download/v0.1.2/VisualGit-0.1.2.zip"
                 type="application/octet-stream"
-                sparkle:edSignature="wme6ecBKbzFnfGF7IP5GTH66pfDwXqA6c/d7qOQ4u7dUm3CcE4HGRkKFMSYl4Ql6bFIjlSytP+OfrDm6IREIDQ==" length="2509371"
+                sparkle:edSignature="DByOHRPC1XqRoNvW69UYUVXuqmpo8Dm1x/0E2OTPoY2w6y5hHxNKbUv1QrWX5LDrCszxpLzTqrbiEnKtwmjeCA==" length="2554973"
 
             />
         </item>
